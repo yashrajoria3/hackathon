@@ -1,0 +1,10 @@
+{
+  "recruiter_id": "123",
+  "job_id": "5911250",
+  "job_title": "Senior React Developer",
+  "city": "San Francisco",
+  "interview_context": "Custom Questions about React development",
+  "interview_type": "custom",
+  "interview_id": "INT_1234567890_abc123def",
+  "candidates": [1953811646, 1953810530]
+}
