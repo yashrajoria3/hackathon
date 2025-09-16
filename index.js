@@ -5,6 +5,7 @@ const cors = require("cors");
 
 // Import routes
 const interviewRoutes = require("./routes/interviews");
+const candidateInterviewRoutes = require("./routes/candidateInterviews");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -33,6 +34,7 @@ connectDB();
 
 // Routes
 app.use("/api/interviews", interviewRoutes);
+app.use("/api/candidate-interviews", candidateInterviewRoutes);
 
 // Root route
 app.get("/", (req, res) => {
@@ -54,16 +56,29 @@ app.get("/", (req, res) => {
       "POST /api/interviews/:id/candidates": "Add candidate to interview",
       "DELETE /api/interviews/:id/candidates/:candidateId":
         "Remove candidate from interview",
+      "POST /api/candidate-interviews": "Store candidate interview data",
+      "GET /api/candidate-interviews": "Get all candidate interviews",
+      "GET /api/candidate-interviews/candidate/:candidateId": "Get interviews by candidate ID",
+      "GET /api/candidate-interviews/interview/:interviewId": "Get interviews by interview ID",
+      "GET /api/candidate-interviews/:id": "Get specific candidate interview by ID",
     },
     schema: {
-      recruiter_id: "String (optional)",
-      job_id: "String (optional)",
-      job_title: "String (optional)",
-      city: "String (optional)",
-      interview_context: "String (optional)",
-      interview_type: "String (optional) - e.g., intent, skillbased, custom",
-      interview_id: "String (unique, optional)",
-      candidates: "Array of Numbers (optional)",
+      interviews: {
+        recruiter_id: "String (optional)",
+        job_id: "String (optional)",
+        job_title: "String (optional)",
+        city: "String (optional)",
+        interview_context: "String (optional)",
+        interview_type: "String (optional) - e.g., intent, skillbased, custom",
+        interview_id: "String (unique, optional)",
+        candidates: "Array of Numbers (optional)",
+      },
+      candidateInterviews: {
+        candidate_id: "String (required)",
+        transcript: "Array of Strings (required)",
+        summary: "String (required)",
+        interview_id: "String (optional)",
+      },
     },
     note: "All validations removed for demo purposes - API accepts any data structure",
   });
